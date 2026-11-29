@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071326">
+<title>de4a.fx. — Independent Creative Studio</title>
+<style>
+:root{--bg:#050b16;--panel:#0b1830;--panel2:#0d2040;--blue:#398bff;--cyan:#67d8ff;--text:#edf5ff;--muted:#91a5c2;--line:rgba(146,184,235,.16);--glow:rgba(35,126,255,.2)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 15% 10%,rgba(22,83,174,.25),transparent 36%),radial-gradient(ellipse at 85% 48%,rgba(0,160,255,.12),transparent 34%),linear-gradient(145deg,#050b16,#071326 55%,#030812)}
+#cursorGlow{position:fixed;inset:0;pointer-events:none;z-index:10;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(48,133,255,.10),transparent 68%);mix-blend-mode:screen}
+.noise{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:20}
+.logo{font-weight:900;letter-spacing:-.08em;font-size:27px}.logo span{color:var(--cyan)}.navlinks{display:flex;gap:27px;color:var(--muted);font-size:13px}.navlinks a:hover{color:white}
+.navright{display:flex;gap:10px;align-items:center}.btn{border:1px solid rgba(107,173,255,.35);background:linear-gradient(135deg,rgba(46,127,255,.22),rgba(32,82,155,.12));color:white;border-radius:9px;padding:11px 16px;cursor:pointer;transition:.25s;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:650;font-size:13px}.btn:hover{transform:translateY(-2px);border-color:var(--cyan);box-shadow:0 8px 30px rgba(31,119,255,.18)}.btn.primary{background:linear-gradient(110deg,#2678f5,#27b6ed);border:0;color:#041020}.btn.ghost{background:rgba(255,255,255,.025)}.menu{display:none}
+.hero{min-height:620px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:40px;padding:75px 0 80px;position:relative}
+.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;display:flex;gap:10px;align-items:center}.eyebrow:before{content:"";height:1px;width:28px;background:var(--cyan)}
+h1{font-size:clamp(54px,8vw,100px);line-height:.91;letter-spacing:-.075em;margin:24px 0 25px;font-weight:900}h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1px rgba(155,203,255,.8)}.hero p{max-width:500px;color:var(--muted);font-size:16px;line-height:1.8}.heroActions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}.heroMeta{display:flex;gap:30px;margin-top:55px;color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}.heroMeta strong{display:block;color:white;font-size:18px;letter-spacing:0;margin-bottom:4px}
+.visual{height:430px;position:relative;display:grid;place-items:center;perspective:900px}.orb{width:300px;height:300px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9beaff 0,#328bff 15%,#103b82 42%,#071326 70%);box-shadow:0 0 90px rgba(37,130,255,.35),inset -20px -30px 55px #020817;position:absolute;animation:float 7s ease-in-out infinite}.orbit{position:absolute;width:440px;height:170px;border:1px solid rgba(109,194,255,.38);border-radius:50%;transform:rotate(-28deg);box-shadow:0 0 25px rgba(58,151,255,.12)}.orbit.two{transform:rotate(55deg);width:390px;height:210px;border-color:rgba(109,194,255,.2)}.heroMark{position:absolute;font-size:clamp(74px,11vw,135px);font-weight:950;letter-spacing:-.12em;text-shadow:0 15px 50px #020711;transform:translateY(5px)}.heroMark span{color:#74dfff}.floatTag{position:absolute;padding:11px 14px;border:1px solid var(--line);background:rgba(6,19,39,.8);backdrop-filter:blur(15px);border-radius:9px;font-size:10px;letter-spacing:.13em;color:#b8d5f7}.tag1{top:42px;right:5px}.tag2{bottom:45px;left:0}
+section{padding:88px 0;border-top:1px solid var(--line)}.sectionTop{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:32px}.sectionTop h2{font-size:clamp(34px,5vw,55px);letter-spacing:-.06em;margin:10px 0 0}.sectionTop p{color:var(--muted);max-width:390px;line-height:1.7;font-size:13px}.categoryGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.category{min-height:210px;border:1px solid var(--line);border-radius:15px;padding:24px;background:linear-gradient(145deg,rgba(17,43,80,.72),rgba(6,16,33,.75));position:relative;overflow:hidden;transition:.3s;cursor:pointer}.category:hover{transform:translateY(-6px);border-color:rgba(93,177,255,.55);box-shadow:0 18px 55px rgba(0,65,150,.15)}.category:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:var(--glow);filter:blur(35px);right:-70px;bottom:-90px}.catNo{font-size:11px;color:var(--cyan);letter-spacing:.15em}.category h3{font-size:26px;letter-spacing:-.04em;margin:45px 0 8px}.category p{color:var(--muted);font-size:12px;margin:0}.arrow{position:absolute;right:22px;top:22px;color:var(--cyan);font-size:22px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 22px}.filter{border:1px solid var(--line);border-radius:99px;padding:9px 14px;color:var(--muted);background:transparent;cursor:pointer;font-size:12px}.filter.active,.filter:hover{background:rgba(44,133,255,.16);border-color:#438fe9;color:white}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.workCard{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#09172b;min-width:0}.workImage{height:230px;background:linear-gradient(135deg,#102c53,#07101e);display:grid;place-items:center;overflow:hidden;position:relative}.workImage img{width:100%;height:100%;object-fit:cover;display:block}.workImage .placeholder{font-size:12px;color:#7895ba;letter-spacing:.15em}.workInfo{padding:15px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center}.workInfo strong{font-size:13px}.workInfo small{color:var(--muted);font-size:10px}.empty{grid-column:1/-1;padding:42px;text-align:center;border:1px dashed var(--line);border-radius:13px;color:var(--muted);line-height:1.7}
+.adminPanel{display:grid;grid-template-columns:1fr 1fr;gap:20px}.panel{border:1px solid var(--line);background:rgba(10,25,48,.7);border-radius:15px;padding:24px}.panel h3{margin:0 0 8px;font-size:19px}.panel>p{color:var(--muted);font-size:12px;line-height:1.7;margin:0 0 20px}.field{display:flex;flex-direction:column;gap:7px;margin:13px 0}.field label{font-size:11px;color:#b8cce6;letter-spacing:.06em}.field input,.field textarea,.field select{width:100%;background:#061225;border:1px solid var(--line);color:white;border-radius:8px;padding:12px;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:#4a9bff;box-shadow:0 0 0 3px rgba(52,139,255,.1)}.field textarea{min-height:90px;resize:vertical}.drop{border:1px dashed rgba(104,179,255,.4);border-radius:10px;padding:22px;text-align:center;background:rgba(31,99,180,.07);color:var(--muted);font-size:12px}.drop input{max-width:100%;margin-top:12px}.hint{font-size:10px!important;color:#7892b5!important;margin-top:10px!important}
+.contactGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.contactCard{padding:24px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(140deg,rgba(15,39,73,.8),rgba(6,17,34,.8));display:flex;align-items:center;justify-content:space-between;gap:15px}.contactCard h3{margin:0 0 7px}.contactCard p{margin:0;color:var(--muted);font-size:12px}.contactIcon{width:45px;height:45px;display:grid;place-items:center;border-radius:12px;background:rgba(51,141,255,.14);color:var(--cyan);font-size:20px;flex-shrink:0}
+footer{padding:28px 0;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.footerLogo{font-size:18px;font-weight:900;color:white;letter-spacing:-.07em}
+.modal{position:fixed;inset:0;background:rgba(0,5,14,.78);backdrop-filter:blur(12px);z-index:50;display:none;place-items:center;padding:20px}.modal.show{display:grid}.modalBox{width:min(460px,100%);background:#0a1930;border:1px solid rgba(121,180,255,.3);border-radius:16px;padding:25px;box-shadow:0 25px 90px #000}.modalHead{display:flex;justify-content:space-between;align-items:center}.modalHead h3{margin:0;font-size:21px}.close{background:none;border:0;color:#9bb3d1;font-size:25px;cursor:pointer}.tabs{display:flex;gap:8px;margin:20px 0}.tab{flex:1;padding:10px;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--muted);cursor:pointer}.tab.active{background:rgba(48,133,255,.18);color:white;border-color:#438fe9}.notice{font-size:11px;line-height:1.6;color:#8fa8c9;margin-top:14px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:80;background:#10294b;border:1px solid #397dc8;padding:12px 18px;border-radius:9px;font-size:12px;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+@media(max-width:800px){.navlinks{display:none}.menu{display:inline-flex}.hero{grid-template-columns:1fr;padding:65px 0 55px;gap:5px}.heroCopy{text-align:center}.heroCopy .eyebrow,.heroActions,.heroMeta{justify-content:center}.hero p{margin-inline:auto}.heroMeta{margin-top:35px}.visual{height:340px}.orb{width:230px;height:230px}.orbit{width:340px;height:140px}.categoryGrid,.gallery{grid-template-columns:repeat(2,1fr)}.adminPanel{grid-template-columns:1fr}}
+@media(max-width:540px){.wrap{width:min(100% - 28px,1160px)}nav{height:70px}.hero{min-height:unset}.heroMeta{gap:18px}.visual{height:290px}.categoryGrid,.gallery,.contactGrid{grid-template-columns:1fr}.category{min-height:175px}.category h3{margin-top:30px}.workImage{height:250px}.sectionTop{display:block}.sectionTop p{margin-top:10px}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<div id="cursorGlow"></div><div class="noise"></div>
+<div class="wrap">
+<nav>
+  <a class="logo" href="#home">de4a<span>.fx</span></a>
+  <div class="navlinks"><a href="#work">Work</a><a href="#services">Categories</a><a href="#upload">Upload</a><a href="#contact">Contact</a></div>
+  <div class="navright"><button class="btn ghost" id="accountBtn">Client area ↗</button><button class="btn menu" onclick="document.querySelector('#services').scrollIntoView()">☰</button></div>
+</nav>
+<main id="home">
+<section class="hero" style="border:0">
+ <div class="heroCopy">
+  <div class="eyebrow">Independent creative studio</div>
+  <h1>DESIGN<br>WITH <em>IMPACT.</em></h1>
+  <p>Visuals built to move culture. From sports graphics to complete visual identities, de4a.fx turns bold ideas into memorable design.</p>
+  <div class="heroActions"><a class="btn primary" href="#work">Explore selected work ↗</a><a class="btn ghost" href="#contact">Start a project</a></div>
+  <div class="heroMeta"><div><strong>03</strong>Creative fields</div><div><strong>∞</strong>Ideas in motion</div><div><strong>24/7</strong>Online presence</div></div>
+ </div>
+ <div class="visual" id="visual"><div class="orb"></div><div class="orbit"></div><div class="orbit two"></div><div class="heroMark">DE4A<span>.</span></div><div class="floatTag tag1">CREATIVE / 001</div><div class="floatTag tag2">SPORT · IDENTITY · MORE</div></div>
+</section>
+<section id="services">
+ <div class="sectionTop"><div><div class="eyebrow">What I create</div><h2>Three creative worlds.</h2></div><p>Explore the disciplines, discover the work, and find the right direction for your next project.</p></div>
+ <div class="categoryGrid">
+  <a class="category" href="#work" data-jump="Sports"><span class="catNo">01 / FIELD</span><span class="arrow">↗</span><h3>Sports</h3><p>Matchday graphics · Player edits · Campaign visuals</p></a>
+  <a class="category" href="#work" data-jump="Visual Identity"><span class="catNo">02 / SYSTEM</span><span class="arrow">↗</span><h3>Visual Identity</h3><p>Logos · Brand systems · Art direction</p></a>
+  <a class="category" href="#work" data-jump="Other"><span class="catNo">03 / EXPERIMENT</span><span class="arrow">↗</span><h3>Other</h3><p>Posters · Digital artwork · Creative experiments</p></a>
+ </div>
+</section>
+<section id="work">
+ <div class="sectionTop"><div><div class="eyebrow">Selected projects</div><h2>Made to be seen.</h2></div><p>Every upload appears in its category below. Add your latest work through the upload studio.</p></div>
+ <div class="toolbar" id="filters"><button class="filter active" data-filter="All">All work</button><button class="filter" data-filter="Sports">Sports</button><button class="filter" data-filter="Visual Identity">Visual Identity</button><button class="filter" data-filter="Other">Other</button></div>
+ <div class="gallery" id="gallery"><div class="empty">Your portfolio starts here.<br>Upload your first design below and it will appear in this gallery.</div></div>
+</section>
+<section id="upload">
+ <div class="sectionTop"><div><div class="eyebrow">Portfolio manager</div><h2>Bring your work in.</h2></div><p>Upload an image, choose its category, and it will be saved in this browser so it remains after a refresh.</p></div>
+ <div class="adminPanel">
+  <div class="panel">
+   <h3>Upload a design</h3><p>Add a project to your public-facing portfolio preview.</p>
+   <form id="uploadForm">
+    <div class="field"><label for="designTitle">PROJECT TITLE</label><input id="designTitle" required maxlength="70" placeholder="e.g. Matchday — Al Ahly"></div>
+    <div class="field"><label for="designCategory">CATEGORY</label><select id="designCategory"><option>Sports</option><option>Visual Identity</option><option>Other</option></select></div>
+    <div class="field"><label for="designFile">DESIGN IMAGE</label><div class="drop">Choose a JPG, PNG, or WebP image<input id="designFile" type="file" accept="image/png,image/jpeg,image/webp" required></div></div>
+    <button class="btn primary" type="submit">Save design to portfolio ↗</button>
+   </form>
+   <p class="hint">Tip: use optimized images (under 8 MB each) for faster loading. Your files are stored locally in this browser.</p>
+  </div>
+  <div class="panel">
+   <h3>Client project request</h3><p>Clients can describe what they need and send the brief directly to your WhatsApp.</p>
+   <form id="orderForm">
+    <div class="field"><label for="clientName">YOUR NAME</label><input id="clientName" required placeholder="Name"></div>
+    <div class="field"><label for="orderType">PROJECT TYPE</label><select id="orderType"><option>Sports Design</option><option>Visual Identity</option><option>Other</option></select></div>
+    <div class="field"><label for="orderDetails">PROJECT DETAILS</label><textarea id="orderDetails" required placeholder="Tell me about your idea, deadline, and what you need..."></textarea></div>
+    <button class="btn primary" type="submit">Continue to WhatsApp ↗</button>
+   </form>
+  </div>
+ </div>
+</section>
+<section id="messages">
+ <div class="sectionTop"><div><div class="eyebrow">Direct communication</div><h2>Let's talk details.</h2></div><p>Send a message or open a project request. This local demo stores messages only in this browser; live client-to-owner chat needs a backend.</p></div>
+ <div class="panel">
+  <form id="messageForm">
+   <div class="field"><label for="messageName">YOUR NAME</label><input id="messageName" required placeholder="Name"></div>
+   <div class="field"><label for="messageText">MESSAGE</label><textarea id="messageText" required placeholder="Write your message..."></textarea></div>
+   <button class="btn" type="submit">Save message in this browser</button>
+  </form>
+  <div id="messageStatus" class="notice">Messages are stored locally and are visible only in this browser. Connect a backend to receive messages from clients on other devices.</div>
+ </div>
+</section>
+<section id="contact">
+ <div class="sectionTop"><div><div class="eyebrow">Find the studio</div><h2>Make something matter.</h2></div><p>Have a project in mind? Reach out and let's build something with a point of view.</p></div>
+ <div class="contactGrid">
+  <a class="contactCard" href="https://wa.me/201032042197" target="_blank" rel="noopener"><div><h3>WhatsApp</h3><p>+20 10 3204 2197 · Project inquiries</p></div><div class="contactIcon">✆</div></a>
+  <a class="contactCard" href="https://www.instagram.com/de4a.fx?utm_source=ig_web_button_share_sheet&bqrl=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener"><div><h3>Instagram</h3><p>@de4a.fx · Follow the latest work</p></div><div class="contactIcon">◎</div></a>
+ </div>
+</section>
+</main>
+<footer><div><div class="footerLogo">de4a.fx.</div><div style="margin-top:7px">Independent creative studio · © <span id="year"></span></div></div><div>DESIGN WITH INTENT. BUILT TO STAND OUT.</div></footer>
+</div>
+<div class="modal" id="accountModal">
+ <div class="modalBox"><div class="modalHead"><h3>Client area</h3><button class="close" id="closeModal" aria-label="Close">×</button></div>
+  <div class="tabs"><button class="tab active" data-tab="login">Sign in</button><button class="tab" data-tab="register">Create account</button></div>
+  <form id="accountForm"><div class="field" id="nameField" style="display:none"><label>YOUR NAME</label><input id="accountName" autocomplete="name" placeholder="Your name"></div><div class="field"><label>EMAIL</label><input id="accountEmail" type="email" required autocomplete="email" placeholder="you@example.com"></div><div class="field"><label>PASSWORD</label><input id="accountPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></div><button class="btn primary" style="width:100%" id="accountSubmit">Sign in</button></form>
+  <div class="notice" id="accountNotice">Demo account data is stored only in this browser. Do not use a real or reused password. A production site needs secure server-side authentication.</div>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const WA='201032042197';
+const DB_NAME='de4afx_portfolio_v1', STORE='designs';
+let activeFilter='All', accountMode='login', db;
+const $=s=>document.querySelector(s);
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id',autoIncrement:true})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function allDesigns(){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readonly'),req=tx.objectStore(STORE).getAll();req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function addDesign(item){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).add(item);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+function deleteDesign(id){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(Number(id));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+function renderGallery(){allDesigns().then(items=>{const list=items.filter(x=>activeFilter==='All'||x.category===activeFilter).reverse();const g=$('#gallery');g.innerHTML='';if(!list.length){g.innerHTML='<div class="empty">No designs in this category yet.<br>Upload a project to bring this space to life.</div>';return}list.forEach(x=>{const card=document.createElement('article');card.className='workCard';const img=document.createElement('img');img.src=x.dataUrl;img.alt=x.title;const visual=document.createElement('div');visual.className='workImage';visual.append(img);const info=document.createElement('div');info.className='workInfo';const copy=document.createElement('div');const title=document.createElement('strong');title.textContent=x.title;const cat=document.createElement('br');const small=document.createElement('small');small.textContent=x.category;copy.append(title,cat,small);const del=document.createElement('button');del.className='filter';del.textContent='Remove';del.addEventListener('click',async()=>{if(confirm('Remove this design from this browser?')){await deleteDesign(x.id);renderGallery();toast('Design removed')}});info.append(copy,del);card.append(visual,info);g.append(card)})}).catch(()=>toast('Could not load saved designs.'))}
+$('#uploadForm').addEventListener('submit',async e=>{e.preventDefault();const file=$('#designFile').files[0];if(!file)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type)){toast('Please choose a JPG, PNG, or WebP image.');return}if(file.size>8*1024*1024){toast('Image is over 8 MB. Please optimize it first.');return}const title=$('#designTitle').value.trim();const category=$('#designCategory').value;const reader=new FileReader();reader.onload=async()=>{try{await addDesign({title,category,dataUrl:reader.result,createdAt:Date.now()});e.target.reset();renderGallery();toast('Design saved successfully.')}catch(err){toast('Storage is full or unavailable. Try a smaller image.')}};reader.onerror=()=>toast('Could not read this image.');reader.readAsDataURL(file)});
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll('.filter[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderGallery()});
+document.querySelectorAll('[data-jump]').forEach(el=>el.addEventListener('click',()=>{activeFilter=el.dataset.jump;document.querySelectorAll('.filter[data-filter]').forEach(x=>x.classList.toggle('active',x.dataset.filter===activeFilter));renderGallery()}));
+$('#orderForm').addEventListener('submit',e=>{e.preventDefault();const msg=`Hello de4a.fx! I'd like to place a project order.%0AName: ${encodeURIComponent($('#clientName').value)}%0AProject type: ${encodeURIComponent($('#orderType').value)}%0ADetails: ${encodeURIComponent($('#orderDetails').value)}`;window.open(`https://wa.me/${WA}?text=${msg}`,'_blank','noopener')});
+$('#messageForm').addEventListener('submit',e=>{e.preventDefault();const messages=JSON.parse(localStorage.getItem('de4afx_messages')||'[]');messages.push({name:$('#messageName').value.trim(),message:$('#messageText').value.trim(),date:new Date().toISOString()});localStorage.setItem('de4afx_messages',JSON.stringify(messages));e.target.reset();toast('Message saved in this browser.');$('#messageStatus').textContent=`${messages.length} message(s) saved locally in this browser. They are not sent to the studio.`});
+function showModal(){ $('#accountModal').classList.add('show') }function hideModal(){ $('#accountModal').classList.remove('show') }
+$('#accountBtn').addEventListener('click',showModal);$('#closeModal').addEventListener('click',hideModal);$('#accountModal').addEventListener('click',e=>{if(e.target.id==='accountModal')hideModal()});
+function setMode(mode){accountMode=mode;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===mode));$('#nameField').style.display=mode==='register'?'flex':'none';$('#accountName').required=mode==='register';$('#accountSubmit').textContent=mode==='register'?'Create account':'Sign in';$('#accountPassword').autocomplete=mode==='register'?'new-password':'current-password'}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>setMode(t.dataset.tab)));
+$('#accountForm').addEventListener('submit',e=>{e.preventDefault();const email=$('#accountEmail').value.trim().toLowerCase(),password=$('#accountPassword').value;const users=JSON.parse(localStorage.getItem('de4afx_demo_users')||'{}');if(accountMode==='register'){if(users[email]){toast('An account with this email already exists.');return}users[email]={name:$('#accountName').value.trim(),password};localStorage.setItem('de4afx_demo_users',JSON.stringify(users));localStorage.setItem('de4afx_current_user',email);toast('Demo account created.');hideModal()}else{if(!users[email]||users[email].password!==password){toast('Email or password is incorrect.');return}localStorage.setItem('de4afx_current_user',email);toast(`Welcome back, ${users[email].name||'client'}!`);hideModal()}});
+document.addEventListener('mousemove',e=>{document.documentElement.style.setProperty('--mx',e.clientX+'px');document.documentElement.style.setProperty('--my',e.clientY+'px')});
+const visual=$('#visual');visual.addEventListener('mousemove',e=>{const r=visual.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;visual.style.transform=`perspective(900px) rotateY(${x*5}deg) rotateX(${-y*5}deg)`});visual.addEventListener('mouseleave',()=>visual.style.transform='');
+$('#year').textContent=new Date().getFullYear();
+(async()=>{try{db=await openDB();renderGallery()}catch(e){$('#gallery').innerHTML='<div class="empty">Your browser blocked local database storage. Try opening this page in a standard browser window.</div>'}})();
+</script>
+</body>
+</html>
